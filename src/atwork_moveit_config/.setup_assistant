@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: atwork_description
+    relative_path: urdf/atwork.urdf.xacro
+  srdf:
+    relative_path: config/my_robot.srdf
+  package_settings:
+    author_name: mobin
+    author_email: m.m.a.nodushan@gmail.com
+    generated_timestamp: 1798652587
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

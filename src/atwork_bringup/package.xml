@@ -4,7 +4,7 @@
   <name>atwork_bringup</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="m.m.a.nodushan@.com">mobin</maintainer>
+  <maintainer email="m.m.a.nodushan@gmail.com">mobin</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

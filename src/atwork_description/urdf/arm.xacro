@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="arm" params="prefix">
+
+    <link name="base_link_arm">
+        <visual>
+            <geometry>
+                <box size="0.02 0.02 0.04" />
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+            <material name="grey" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.02 0.02 0.04" />
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="gearbox_link">
+        <visual>
+            <geometry>
+                <box size="0.07 0.165 0.13" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.07 0.165 0.13" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="big-arm_link">
+        <visual>
+            <geometry>
+                <box size="0.09 0.14 0.39" />
+            </geometry>
+            <origin xyz="0.045 0 0.15" rpy="0 0 0" />
+            <material name="grey" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.09 0.14 0.39" />
+            </geometry>
+            <origin xyz="0.045 0 0.15" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="little-arm_link">
+        <visual>
+            <geometry>
+                <box size="0.053 0.1 0.34" />
+            </geometry>
+            <origin xyz="0.025 0 0.14" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.053 0.1 0.34" />
+            </geometry>
+            <origin xyz="0.025 0 0.14" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="arm_pitch_link">
+        <visual>
+            <geometry>
+                <box size="0.049 0.061 0.09723" />
+            </geometry>
+            <origin xyz="0 0 -0.00246" rpy="0 0 0" />
+            <material name="grey" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.049 0.061 0.09723" />
+            </geometry>
+            <origin xyz="0 0 -0.00246" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="arm_roll_link">
+        <visual>
+            <geometry>
+                <box size="0.07 0.055 0.094" />
+            </geometry>
+            <origin xyz="0 0 0.047" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.07 0.055 0.094" />
+            </geometry>
+            <origin xyz="0 0 0.047" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="camera_link">
+        <visual>
+            <geometry>
+                <box size="0.09370 0.03154 0.03154" />
+            </geometry>
+            <origin xyz="0 0 -0.01577" rpy="0 0 0" />
+            <material name="blue" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.09370 0.03154 0.03154" />
+            </geometry>
+            <origin xyz="0 0 -0.01577" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <link name="tool_link" />
+
+
+    <!-- +++++++++++++++++++++++++++++++++++++ joints +++++++++++++++++++++++++++++++++++++ -->
+
+    <joint name="joint-base-arm" type="fixed">
+        <parent link="base_link"/>
+        <child link="base_link_arm"/>
+        <origin xyz="0.07 0 0.125" rpy="0 0 0" />
+    </joint>
+
+    <joint name="gearbox_yaw-turn_joint" type="revolute">
+        <parent link="base_link_arm" />
+        <child link="gearbox_link" />
+        <origin xyz="-0.021 0 0.0835" rpy="0 0 3.14" />
+        <axis xyz="0 0 1" />
+        <limit effort="1000.0" velocity="1.0" lower="-3.141592654" upper="0" />
+    </joint>
+
+    <joint name="gearbox_to-big-arm_joint" type="revolute">
+        <parent link="gearbox_link" />
+        <child link="big-arm_link" />
+        <origin xyz="0.035 -0.0345 -0.005" rpy="0 0 0" />
+        <axis xyz="1 0 0" />
+        <limit effort="1000.0" velocity="1.0" lower="-1.57" upper="1.57" />
+    </joint>
+
+    <joint name="big-arm_link_to_little-arm_link_joint" type="revolute">
+        <parent link="big-arm_link" />
+        <child link="little-arm_link" />
+        <origin xyz="0 -0.03 0.32" rpy="0 0 3.14" />
+        <axis xyz="1 0 0" />
+        <limit effort="1000.0" velocity="1.0" lower="-3.141592654" upper="0" />
+    </joint>
+
+    <joint name="gripper_pitch_joint" type="revolute">
+        <parent link="little-arm_link" />
+        <child link="arm_pitch_link" />
+        <origin xyz="0.04 0 0.298" rpy="0 0 3.14" />
+        <axis xyz="1 0 0" />
+        <limit effort="1000.0" velocity="1.0" lower="-1.57" upper="1.57" />
+    </joint>
+
+    <joint name="gripper_roll_joint" type="revolute">
+        <parent link="arm_pitch_link" />
+        <child link="arm_roll_link" />
+        <origin xyz="0 0 0.046" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <limit effort="1000.0" velocity="1.0" lower="-1.57" upper="1.57" />
+    </joint>
+
+    <joint name="gripper_base_link" type="fixed">
+        <parent link="arm_roll_link" />
+        <child link="tool_link" />
+        <origin xyz="0 0 0.094" rpy="0 0 0" />
+    </joint>
+
+    <joint name="arm_pitch_camera_joint" type="fixed">
+        <parent link="arm_pitch_link" />
+        <child link="camera_link" />
+        <origin xyz="0 0.088 0.04" rpy="0 0 3.14" />
+    </joint>    
+
+    </xacro:macro>
+</robot>

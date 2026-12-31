@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:arg name="use_mock_component" default="false"/>
+    <ros2_control name="Arm" type="system">
+        <hardware>
+            <!-- <plugin>my_robot_arm_hardware/ArmHardware</plugin> -->
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <joint name="gearbox_yaw-turn_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">-1.570</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="gearbox_to-big-arm_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">-1.228263333</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="big-arm_link_to_little-arm_link_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">-2.308248889</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="gripper_pitch_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.540555558</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="gripper_roll_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="gripper_left_finger_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+
+</robot>

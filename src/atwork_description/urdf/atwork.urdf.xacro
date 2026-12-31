@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="gripper_min" value="0.0"/>
+    <xacro:property name="gripper_max" value="0.06"/>
+
+    <xacro:arg name="prefix" default=""/>
+
+    <xacro:include filename="common_properties.xacro" />
+    <xacro:include filename="down_body.xacro"/>
+    <xacro:include filename="arm.xacro" />
+    <xacro:include filename="gripper.xacro" />
+    <xacro:include filename="atwork.ros2_control.xacro" /> 
+
+    <xacro:arm prefix="$(arg prefix)"/>
+    <xacro:gripper prefix="$(arg prefix)"/>
+    <xacro:atwork prefix="$(arg prefix)"/>
+    
+</robot>

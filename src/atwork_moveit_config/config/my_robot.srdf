@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="my_robot">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="arm">
+        <joint name="joint-base-arm"/>
+        <joint name="gearbox_yaw-turn_joint"/>
+        <joint name="gearbox_to-big-arm_joint"/>
+        <joint name="big-arm_link_to_little-arm_link_joint"/>
+        <joint name="gripper_pitch_joint"/>
+        <joint name="arm_pitch_camera_joint"/>
+        <joint name="gripper_roll_joint"/>
+    </group>
+    <group name="gripper">
+        <joint name="gripper_base_link"/>
+        <joint name="gripper_base_joint"/>
+        <joint name="gripper_base_to_end_effector_joint"/>
+        <joint name="gripper_left_finger_joint"/>
+        <joint name="gripper_right_finger_joint"/>
+    </group>
+    <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
+    <end_effector name="gripper" parent_link="tool_link" group="gripper"/>
+    <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
+    <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link_arm"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="arm_pitch_link" link2="arm_roll_link" reason="Adjacent"/>
+    <disable_collisions link1="arm_pitch_link" link2="back_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="back_up_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="big-arm_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="camera_link" reason="Adjacent"/>
+    <disable_collisions link1="arm_pitch_link" link2="gripper_base_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="little-arm_link" reason="Adjacent"/>
+    <disable_collisions link1="arm_pitch_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="arm_pitch_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="back_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="back_up_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="camera_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="gripper_base_link" reason="Adjacent"/>
+    <disable_collisions link1="arm_roll_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="arm_roll_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="back_up_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="base_link_arm" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="big-arm_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="camera_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="front_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="gearbox_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="gripper_base_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="imu_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="left_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="back_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="base_link_arm" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="camera_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="front_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="gearbox_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="gripper_base_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="imu_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="left_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="back_up_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="back_up_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="big-arm_link" reason="Never"/>
+    <disable_collisions link1="base_link_arm" link2="front_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="gearbox_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="imu_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="left_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="base_link_arm" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link_arm" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="big-arm_link" link2="front_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="gearbox_link" reason="Adjacent"/>
+    <disable_collisions link1="big-arm_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="left_front_wheel_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="little-arm_link" reason="Adjacent"/>
+    <disable_collisions link1="big-arm_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="big-arm_link" link2="right_front_wheel_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="gripper_base_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="gripper_left_finger_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="camera_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="front_link" link2="gearbox_link" reason="Never"/>
+    <disable_collisions link1="front_link" link2="imu_link" reason="Adjacent"/>
+    <disable_collisions link1="front_link" link2="left_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="front_link" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="front_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="front_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="front_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="gearbox_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="gearbox_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gearbox_link" link2="left_front_wheel_link" reason="Never"/>
+    <disable_collisions link1="gearbox_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="gearbox_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gearbox_link" link2="right_front_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_base_link" link2="gripper_left_finger_link" reason="Adjacent"/>
+    <disable_collisions link1="gripper_base_link" link2="gripper_right_finger_link" reason="Adjacent"/>
+    <disable_collisions link1="gripper_base_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="gripper_base_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_base_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="gripper_base_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="gripper_base_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="gripper_right_finger_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="gripper_left_finger_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_right_finger_link" link2="imu_link" reason="Never"/>
+    <disable_collisions link1="gripper_right_finger_link" link2="left_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="gripper_right_finger_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="gripper_right_finger_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="gripper_right_finger_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="imu_link" link2="left_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="imu_link" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="imu_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="imu_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="imu_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="imu_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="left_back_wheel_link" link2="left_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="left_back_wheel_link" link2="little-arm_link" reason="Never"/>
+    <disable_collisions link1="left_back_wheel_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="left_back_wheel_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="left_back_wheel_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="left_front_wheel_link" link2="right_back_link" reason="Adjacent"/>
+    <disable_collisions link1="left_front_wheel_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="left_front_wheel_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="little-arm_link" link2="right_back_link" reason="Never"/>
+    <disable_collisions link1="little-arm_link" link2="right_back_wheel_link" reason="Never"/>
+    <disable_collisions link1="right_back_link" link2="right_back_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="right_back_link" link2="right_front_wheel_link" reason="Adjacent"/>
+    <disable_collisions link1="right_back_wheel_link" link2="right_front_wheel_link" reason="Adjacent"/>
+</robot>

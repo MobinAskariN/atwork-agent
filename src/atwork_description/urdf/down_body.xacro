@@ -1,0 +1,470 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="atwork" params="prefix">
+
+        <link name="base_link">
+            <visual>
+                <geometry>
+                    <box size="0.30 0.42 0.085" />
+                </geometry>
+                <origin xyz="0 0 0.0625" rpy="0 0 0" />
+                <material name="blue" />
+            </visual>
+        </link>
+
+        <link name="base_footprint">
+        </link>
+
+        <link name="front_link">
+            <visual>
+                <geometry>
+                    <box size="0.19 0.32 0.045" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.19 0.32 0.045" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+        </link>
+
+        <link name="back_link">
+            <visual>
+                <geometry>
+                    <box size="0.135 0.32 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.135 0.32 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+        </link>
+
+        <link name="back_up_link">
+            <visual>
+                <geometry>
+                    <box size="0.07 0.42 0.07" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.07 0.42 0.07" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+        </link>
+
+        <link name="right_front_link">
+            <visual>
+                <geometry>
+                    <box size="0.07 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+
+        </link>
+
+        <link name="left_front_link">
+            <visual>
+                <geometry>
+                    <box size="0.07 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+
+        </link>
+
+        <link name="right_back_link">
+            <visual>
+                <geometry>
+                    <box size="0.015 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.015 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+        </link>
+
+        <link name="left_back_link">
+            <visual>
+                <geometry>
+                    <box size="0.015 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <!-- <collision>
+                <geometry>
+                    <box size="0.015 0.05 0.085" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision> -->
+        </link>
+
+        <link name="right_front_wheel_link">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="grey" />
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+            </collision>
+        </link>
+
+        <link name="left_front_wheel_link">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="grey" />
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+            </collision>
+        </link>
+
+        <link name="right_back_wheel_link">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="grey" />
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+            </collision>
+        </link>
+
+        <link name="left_back_wheel_link">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="grey" />
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.05" length="0.05" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+            </collision>
+        </link>
+
+        <link name="laser">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.035" length="0.02" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="grey" />
+            </visual>
+        </link>
+
+        <link name="imu_link">
+            <visual>
+                <geometry>
+                    <box size="0.02 0.02 0.001" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="black" />
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="0.02 0.02 0.001" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision>
+        </link>
+        <!-- vl -->
+        <link name="vl_fl_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.57 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="vl_fr_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.57 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="vl_lf_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+
+        <link name="vl_rf_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="vl_rb_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="vl_lb_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.57 0 0" />
+                <material name="black" />
+            </visual>         
+        </link>
+
+        <link name="vl_br_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.57 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="vl_bl_link">
+            <visual>
+                <geometry>
+                    <box size="0.01648 0.01212 0.00154" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 1.57 0" />
+                <material name="black" />
+            </visual>
+        </link>
+
+        <link name="tray_link">
+            <visual>
+                <geometry>
+                    <box size="0.16 0.24 0.008" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="grey" />
+            </visual>
+            <!-- <collision>
+                <geometry>
+                    <box size="0.16 0.24 0.008" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+            </collision> -->
+        </link>
+
+        <joint name="base_tray_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="tray_link" />
+            <origin xyz="0.26 0.0 0.10" rpy="0 0 0" />
+        </joint>
+
+        <!-- vl -->
+        <joint name="base_imu_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="imu_link" />
+            <origin xyz="-0.135 0.04 0.1" rpy="0 0 0" />
+        </joint>
+        
+        <!-- <link name="storage_box_link">
+            <visual>
+                <geometry>
+                    <box size="0.16 0.225 0.002" />
+                </geometry>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <material name="blue" />
+            </visual>
+        </link> -->
+
+
+
+        <joint name="base_joint" type="fixed">
+            <parent link="base_footprint" />
+            <child link="base_link" />
+            <origin xyz="0 0 0.02" rpy="0 0 0" />
+        </joint> 
+
+        <joint name="base_front_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="front_link" />
+            <origin xyz="0.245 0 0.0625" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_back_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="back_link" />
+            <origin xyz="-0.2175 0 0.045" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_back_up_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="back_up_link" />
+            <origin xyz="-0.25 0 0.12" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_right_front_wheel_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="right_front_wheel_link" />
+            <origin xyz="0.21 -0.185 0.03" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <joint name="base_left_front_wheel_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="left_front_wheel_link" />
+            <origin xyz="0.21 0.185 0.03" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <joint name="base_right_back_wheel_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="right_back_wheel_link" />
+            <origin xyz="-0.21 -0.185 0.03" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <joint name="base_left_back_wheel_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="left_back_wheel_link" />
+            <origin xyz="-0.21 0.185 0.03" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+        </joint>
+
+        <joint name="base_right_front_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="right_front_link" />
+            <origin xyz="0.305 -0.185 0.0425" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_left_front_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="left_front_link" />
+            <origin xyz="0.305 0.185 0.0425" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_right_back_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="right_back_link" />
+            <origin xyz="-0.2775 -0.185 0.0425" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_left_back_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="left_back_link" />
+            <origin xyz="-0.2775 0.185 0.0425" rpy="0 0 0" />
+        </joint>
+
+        <joint name="base_lidar_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="laser" />
+            <origin xyz="0.3 0 0.03" rpy="0 3.141592653589793 0" />
+        </joint>
+    <!-- vl -->
+        <joint name="base_to_vl_front_left_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_fl_link"/>
+            <origin xyz="0.26 0.12 0.03" rpy="0 0 0"/>
+        </joint>
+
+        <joint name="base_to_vl_front_right_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_fr_link"/>
+            <origin xyz="0.26 -0.12 0.03" rpy="0 0 0"/>
+        </joint>
+
+        <joint name="base_to_vl_left_front_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_lf_link"/>
+            <origin xyz="0.11 0.21 0.03" rpy="0 0 1.57"/>
+        </joint>
+
+        <joint name="base_to_vl_right_front_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_rf_link"/>
+            <origin xyz="0.11 -0.21 0.03" rpy="0 0 -1.57"/>
+        </joint>
+
+        <joint name="base_to_vl_right_back_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_rb_link"/>
+            <origin xyz="-0.13 -0.21 0.03" rpy="0 0 -1.57"/>
+        </joint>
+
+        <joint name="base_to_vl_left_back_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_lb_link"/>
+            <origin xyz="-0.13 0.21 0.03" rpy="0 0 1.57"/>
+        </joint>
+
+        <joint name="base_to_vl_back_right_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_br_link"/>
+            <origin xyz="-0.232 -0.1325 0.03" rpy="0 3.14 0"/>
+        </joint>
+
+        <joint name="base_to_vl_back_left_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="vl_bl_link"/>
+            <origin xyz="-0.232 0.1325 0.03" rpy="0 3.14 0"/>
+        </joint>
+
+        <!-- vl -->
+        <!-- <joint name="base_footprint_joint" type="fixed">
+            <parent link="base_link" />
+            <child link="base_footprint" />
+            <origin xyz="0 0 -0.02" rpy="0 0 0" />
+        </joint> -->
+
+    </xacro:macro>
+</robot>
